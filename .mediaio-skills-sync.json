@@ -2,7 +2,7 @@
   "schema_version": 1,
   "source_repository": "media-plugin-main",
   "source_directory": "skills",
-  "source_commit": "11c463da92c9cc80279ef2aab17ffecf27adf352",
+  "source_commit": "fa066c8280f10096697b7bd82d648bda4892b433",
   "managed_skill_names": [
     "mediaio-generate"
   ]
