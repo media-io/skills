@@ -13,6 +13,8 @@ description: |
   a literal space, and display names often do not match the identifier.
   Effects may be used only when their parameters have been independently
   verified because the current CLI exposes `effect list` but not `effect get`.
+  Do not call `effect list` on the default image or video generation path.
+  `effect list` is an on-demand command and may take a long time.
   Always confirm the parameter schema with `model get` before submission.
   Submitting spends the user's credits, but the CLI stays quiet about the
   amount unless asked; surface the cost with `--show-credit`, and get an
@@ -244,7 +246,7 @@ These are **not** reasons to call `model list`: routine intent routing, picking 
 
 ### Workflows and effects
 
-Workflows and effects are separate discovery views not covered by the static catalog, but they are submitted through the same command: `mediaio generate create <job_type> ...`. Use `mediaio workflow list` / `mediaio effect list` for them. The current CLI has no `effect get`; never guess effect parameters from the list summary.
+Workflows and effects are separate discovery views not covered by the static catalog, but they are submitted through the same command: `mediaio generate create <job_type> ...`. Use `mediaio workflow list` for workflows. Call `mediaio effect list` only when the user explicitly asks for an effect; that command is on-demand and may be slow. Default image and video generation must not call `effect list`. The current CLI has no `effect get`; never guess effect parameters from the list summary. If the user already provides an effect `job_type`, submit that identifier directly instead of listing every effect first.
 
 ### Parameter constraints
 
@@ -259,11 +261,11 @@ For source roles, counts, and unknown requirements, load `references/media-input
 
 ## Workflow — generic generation
 
-1. **Select.** For models, read `references/model-catalog.md` and take the `job_type` from its routing table — see the discovery guardrail above. Run a list command only for a workflow/effect, or when one of the fallback triggers applies:
+1. **Select.** For models, read `references/model-catalog.md` and take the `job_type` from its routing table — see the discovery guardrail above. Run a list command only for a workflow, an explicitly requested effect, or when one of the fallback triggers applies:
 
    ```bash
    mediaio workflow list
-   mediaio effect list
+   mediaio effect list   # only when the user explicitly asks for an effect; this command may be slow
    mediaio model list --grep <keyword> --output json   # only on a listed trigger
    ```
 
